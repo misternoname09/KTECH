@@ -114,12 +114,138 @@
         .reveal {
             opacity: 0;
             transform: translateY(32px);
-            transition: all .9s cubic-bezier(.17, .55, .55, 1);
+            filter: blur(10px);
+            transition: opacity .9s cubic-bezier(.17, .55, .55, 1), transform .9s cubic-bezier(.17, .55, .55, 1), filter .9s ease;
+            transition-delay: var(--delay, 0s);
+            will-change: opacity, transform, filter;
         }
 
         .reveal.active {
             opacity: 1;
             transform: translateY(0);
+            filter: blur(0);
+        }
+
+        .navbar-animate {
+            opacity: 0;
+            transform: translateY(-14px);
+            transition: opacity .7s ease, transform .7s ease;
+        }
+
+        .navbar-animate.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #3b82f6 0%, #06b6d4 40%, #34d399 100%);
+            background-size: 300% 300%;
+            animation: buttonGradient 8s ease infinite;
+            box-shadow: 0 6px 24px rgba(59, 130, 246, .28);
+            transition: all .3s ease;
+        }
+
+        @keyframes buttonGradient {
+            0%, 100% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+        }
+
+        .glass:hover,
+        .shine-card:hover {
+            transform: translateY(-6px);
+        }
+
+        .glass,
+        .shine-card {
+            transition: transform .35s ease, box-shadow .35s ease;
+        }
+
+        .scroll-indicator {
+            animation: bounce 2s infinite;
+            opacity: .9;
+        }
+
+        .cursor-soft {
+            transition: opacity .4s ease;
+        }
+
+        .cursor-soft.active {
+            opacity: 1;
+        }
+
+        #heroDynamicText {
+            display: inline-block;
+            min-width: 220px;
+        }
+
+        .testimonial-card {
+            transition: transform .45s ease, opacity .45s ease, box-shadow .45s ease;
+        }
+
+        .testimonial-card.inactive {
+            opacity: .55;
+            transform: scale(.97);
+            filter: grayscale(.1);
+        }
+
+        .testimonial-card.active {
+            opacity: 1;
+            transform: scale(1.01);
+            box-shadow: 0 18px 56px rgba(14, 165, 233, .16);
+        }
+
+        #testimonialSlider {
+            position: relative;
+        }
+
+        #scrollProgress {
+            width: 0;
+        }
+
+        .client-logo {
+            transition: transform .3s ease, box-shadow .3s ease;
+        }
+
+        .client-logo:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 40px rgba(30, 64, 175, .15);
+        }
+
+        .cta-highlight {
+            position: relative;
+        }
+
+        .cta-highlight::after {
+            content: '';
+            position: absolute;
+            inset: -6px;
+            border-radius: 999px;
+            box-shadow: 0 0 32px rgba(56, 189, 248, .35);
+            opacity: 0;
+            transition: opacity .3s ease;
+        }
+
+        .cta-highlight:hover::after {
+            opacity: 1;
+        }
+
+        .hero-tagline {
+            animation: heroPulse 6s ease-in-out infinite;
+        }
+
+        @keyframes heroPulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.02);
+            }
         }
 
         .logo-mark {
@@ -358,6 +484,91 @@
             animation: scanline 8s linear infinite;
         }
 
+        .neuron-network {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            opacity: .95;
+            filter: drop-shadow(0 0 16px rgba(56, 189, 248, .35));
+        }
+
+        .neuron-node {
+            position: absolute;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(56, 189, 248, 1), rgba(59, 130, 246, .25));
+            box-shadow: 0 0 24px rgba(56, 189, 248, .6);
+            animation: neuronPulse 2.8s ease-in-out infinite;
+        }
+
+        .neuron-node::before {
+            content: '';
+            position: absolute;
+            inset: -8px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(56, 189, 248, .18), transparent 60%);
+            opacity: .8;
+        }
+
+        .neuron-line {
+            position: absolute;
+            width: 2px;
+            border-radius: 999px;
+            background: linear-gradient(180deg, rgba(56, 189, 248, .05), rgba(56, 189, 248, .55), rgba(56, 189, 248, .05));
+            overflow: hidden;
+        }
+
+        .neuron-line::after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #38bdf8;
+            box-shadow: 0 0 24px rgba(56, 189, 248, .85);
+            transform: translateX(-50%);
+            animation: neuronFlow 2.3s linear infinite;
+        }
+
+        .neuron-network .n1 { top: 15%; left: 18%; }
+        .neuron-network .n2 { top: 22%; left: 38%; }
+        .neuron-network .n3 { top: 12%; right: 16%; }
+        .neuron-network .n4 { top: 55%; left: 25%; }
+        .neuron-network .n5 { top: 42%; right: 24%; }
+
+        .neuron-network .l1 { top: 18%; left: 22%; height: 105px; transform: rotate(16deg); }
+        .neuron-network .l2 { top: 20%; left: 39%; height: 110px; transform: rotate(-26deg); }
+        .neuron-network .l3 { top: 28%; left: 30%; height: 80px; transform: rotate(-52deg); }
+        .neuron-network .l4 { top: 20%; right: 22%; height: 145px; transform: rotate(45deg); }
+        .neuron-network .l5 { top: 50%; right: 28%; height: 120px; transform: rotate(-18deg); }
+
+        @keyframes neuronPulse {
+            0%, 100% {
+                transform: scale(1);
+                opacity: .9;
+            }
+            50% {
+                transform: scale(1.2);
+                opacity: 1;
+            }
+        }
+
+        @keyframes neuronFlow {
+            0% {
+                top: -8px;
+                opacity: 1;
+            }
+            75% {
+                opacity: .8;
+            }
+            100% {
+                top: 100%;
+                opacity: 0;
+            }
+        }
+
         @keyframes scanline {
             0% {
                 background-position: 0 0;
@@ -577,6 +788,11 @@
         }
 
         .portfolio-img-wrap img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
             transition: transform .6s cubic-bezier(.22, 1, .36, 1);
         }
 
@@ -652,20 +868,18 @@
 </head>
 
 <body class="bg-primary">
+    <div id="scrollProgress" class="fixed top-0 left-0 h-1 w-0 bg-gradient-to-r from-secondary via-accent to-emerald-400 z-50 transition-all duration-200 ease-out"></div>
     <div id="preloader">
         <div class="preloader-ring"></div>
         <div class="preloader-logo">KTECH</div>
     </div>
-    <div id="cursorGlow"></div>
+    <div id="cursorGlow" class="cursor-soft"></div>
 
     <!-- NAV -->
-    <nav id="navbar" class="fixed w-full z-50 transition-all duration-500 py-5">
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-500 py-5 navbar-animate">
         <div class="container mx-auto px-6 lg:px-8">
             <div class="flex justify-between items-center">
                 <a href="#accueil" class="flex items-center gap-3 group">
-                    <div
-                        class="w-10 h-10 rounded-xl bg-gradient-to-br from-secondary to-accent flex items-center justify-center font-display font-bold text-white text-sm shadow-lg shadow-secondary/30 group-hover:scale-105 transition-transform">
-                        K</div>
                     <span class="font-display text-2xl font-bold tracking-widest logo-mark">KTECH</span>
                 </a>
                 <div class="hidden lg:flex items-center space-x-8">
@@ -711,6 +925,18 @@
         <div class="blob w-80 h-80 bg-accent bottom-20 right-10 parallax-blob" data-speed=".5"
             style="animation-delay:8s"></div>
         <div class="absolute inset-0 bg-dots opacity-30"></div>
+        <div class="neuron-network">
+            <div class="neuron-node n1"></div>
+            <div class="neuron-node n2"></div>
+            <div class="neuron-node n3"></div>
+            <div class="neuron-node n4"></div>
+            <div class="neuron-node n5"></div>
+            <div class="neuron-line l1"></div>
+            <div class="neuron-line l2"></div>
+            <div class="neuron-line l3"></div>
+            <div class="neuron-line l4"></div>
+            <div class="neuron-line l5"></div>
+        </div>
         <div id="floatDots" class="absolute inset-0 pointer-events-none"></div>
         <div class="container mx-auto px-6 lg:px-8 py-20 relative z-10">
             <div class="grid lg:grid-cols-2 gap-16 items-center">
@@ -720,9 +946,9 @@
                         <span class="text-muted">Innovation digitale · Dakar, Sénégal</span>
                     </div>
                     <h1 class="font-display text-4xl md:text-5xl xl:text-6xl font-bold leading-[1.1] mb-8">
-                        Votre partenaire <span class="gradient-text-animated">digital full-stack</span>
+                        Votre partenaire <span id="heroDynamicText" class="gradient-text-animated">digital full-stack</span>
                     </h1>
-                    <p class="text-lg md:text-xl text-muted leading-relaxed mb-10 max-w-xl">
+                    <p class="text-lg md:text-xl text-muted leading-relaxed mb-10 max-w-xl hero-tagline">
                         KTECH conçoit des <strong class="text-light">sites web</strong>, des <strong
                             class="text-light">applications web</strong>, des plateformes <strong
                             class="text-light">SaaS</strong> et des <strong class="text-light">agents IA</strong> sur
@@ -730,7 +956,7 @@
                     </p>
                     <div class="flex flex-col sm:flex-row gap-4 mb-14">
                         <a href="#contact"
-                            class="btn-primary btn-glow px-8 py-4 rounded-full font-semibold text-white text-center">Lancer
+                            class="btn-primary btn-glow cta-highlight px-8 py-4 rounded-full font-semibold text-white text-center">Lancer
                             votre projet</a>
                         <a href="#services"
                             class="btn-outline px-8 py-4 rounded-full font-medium text-center flex items-center justify-center gap-2"><i
@@ -761,6 +987,9 @@
                         class="orbit-ring orbit-ring-2 w-[360px] h-[360px] top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">
                     </div>
                     <div class="hero-visual tilt-card shine-card rounded-3xl p-6 relative z-10">
+                        <div class="card-sparkle">
+                            <span></span><span></span><span></span><span></span>
+                        </div>
                         <div class="flex items-center gap-2 mb-6 pb-4 border-b border-white/10">
                             <div class="flex gap-1.5">
                                 <div class="w-3 h-3 rounded-full bg-red-500/80"></div>
@@ -1022,13 +1251,32 @@
                 <div class="reveal relative" style="transition-delay:.2s">
                     <div class="glass rounded-3xl p-1 relative h-80 overflow-hidden">
                         <canvas id="devCanvas"></canvas>
-                        <div class="absolute bottom-4 left-4 right-4 glass rounded-xl p-4 font-mono text-xs">
-                            <div class="text-emerald-400">const</div> <span class="text-secondary">ktech</span> = <span
-                                class="text-accent">await</span> <span class="text-gold">buildProject</span>({<br>
-                            &nbsp;&nbsp;type: <span class="text-emerald-300">'full-stack'</span>,<br>
-                            &nbsp;&nbsp;quality: <span class="text-emerald-300">'premium'</span>,<br>
-                            &nbsp;&nbsp;deploy: <span class="text-emerald-300">'production'</span><br>
-                            });
+                        <div class="absolute bottom-4 left-4 right-4 glass rounded-3xl p-4 text-sm text-light">
+                            <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                                <div>
+                                    <div class="text-xs uppercase tracking-wider text-muted">Statut de build</div>
+                                    <div class="font-semibold text-white">Build réussi</div>
+                                </div>
+                                <div class="px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-300 text-xs">Production</div>
+                            </div>
+                            <div class="grid grid-cols-2 gap-3 text-xs">
+                                <div class="bg-[#08121f] rounded-2xl p-3">
+                                    <div class="text-muted uppercase tracking-wider mb-2">Stack</div>
+                                    <div class="font-semibold">React + Node.js</div>
+                                </div>
+                                <div class="bg-[#08121f] rounded-2xl p-3">
+                                    <div class="text-muted uppercase tracking-wider mb-2">Réponse</div>
+                                    <div class="font-semibold">120 ms</div>
+                                </div>
+                                <div class="bg-[#08121f] rounded-2xl p-3">
+                                    <div class="text-muted uppercase tracking-wider mb-2">Uptime</div>
+                                    <div class="font-semibold">99.9%</div>
+                                </div>
+                                <div class="bg-[#08121f] rounded-2xl p-3">
+                                    <div class="text-muted uppercase tracking-wider mb-2">Tâches</div>
+                                    <div class="font-semibold">Deploy automatique</div>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -1151,8 +1399,8 @@
             <div class="grid md:grid-cols-2 gap-6 max-w-5xl mx-auto">
                 <div class="group rounded-2xl overflow-hidden gradient-border reveal tilt-card shine-card">
                     <div class="portfolio-img-wrap h-52">
-                        <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&q=80"
-                            alt="Portail Institutionnel" class="w-full h-full object-cover">
+                        <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=900&q=80"
+                            alt="Portail institutionnel web moderne" class="w-full h-full object-cover">
                     </div>
                     <div class="p-6 bg-card">
                         <span class="text-xs text-secondary font-medium uppercase tracking-wider">Site Web</span>
@@ -1164,8 +1412,8 @@
                 <div class="group rounded-2xl overflow-hidden gradient-border reveal tilt-card shine-card"
                     style="transition-delay:.15s">
                     <div class="portfolio-img-wrap h-52">
-                        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&q=80"
-                            alt="Dashboard Métier" class="w-full h-full object-cover">
+                        <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=900&q=80"
+                            alt="Dashboard métier avec graphiques" class="w-full h-full object-cover">
                     </div>
                     <div class="p-6 bg-card">
                         <span class="text-xs text-accent font-medium uppercase tracking-wider">Application Web</span>
@@ -1177,8 +1425,8 @@
                 <div class="group rounded-2xl overflow-hidden gradient-border reveal tilt-card shine-card"
                     style="transition-delay:.3s">
                     <div class="portfolio-img-wrap h-52">
-                        <img src="https://images.unsplash.com/photo-1454165804603-c3d57bc86b40?w=800&q=80" alt="ERP PME"
-                            class="w-full h-full object-cover">
+                        <img src="https://images.unsplash.com/photo-1545239351-1141bd82e8a6?auto=format&fit=crop&w=900&q=80"
+                            alt="ERP et gestion PME" class="w-full h-full object-cover">
                     </div>
                     <div class="p-6 bg-card">
                         <span class="text-xs text-gold font-medium uppercase tracking-wider">ERP</span>
@@ -1190,8 +1438,8 @@
                 <div class="group rounded-2xl overflow-hidden gradient-border reveal tilt-card shine-card"
                     style="transition-delay:.45s">
                     <div class="portfolio-img-wrap h-52">
-                        <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?w=800&q=80"
-                            alt="Agent Conversationnel" class="w-full h-full object-cover">
+                        <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=900&q=80"
+                            alt="Agent conversationnel IA" class="w-full h-full object-cover">
                     </div>
                     <div class="p-6 bg-card">
                         <span class="text-xs text-emerald-400 font-medium uppercase tracking-wider">IA</span>
@@ -1199,6 +1447,43 @@
                         <p class="text-sm text-muted">Chatbot LLM fine-tuné, RAG sur base documentaire, qualification
                             leads et handoff humain intelligent.</p>
                     </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PARTNERS -->
+    <section id="clients" class="py-20 bg-surface/60">
+        <div class="container mx-auto px-6 lg:px-8">
+            <div class="text-center mb-12 reveal">
+                <span class="inline-block mb-4 px-4 py-1.5 rounded-full glass text-secondary text-xs font-semibold uppercase tracking-wider">Partenaires</span>
+                <h2 class="font-display text-3xl md:text-4xl font-bold mb-4">Ils nous font confiance</h2>
+                <p class="text-muted max-w-2xl mx-auto">Technologies, startups et entreprises qui s’appuient sur KTECH pour leurs projets digitaux.</p>
+            </div>
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-5 reveal">
+                <div class="glass rounded-3xl p-5 text-center hover:scale-[1.02] transition-transform duration-300 client-logo">
+                    <i class="fa fa-code text-3xl text-secondary mb-3"></i>
+                    <div class="text-sm font-semibold">React</div>
+                </div>
+                <div class="glass rounded-3xl p-5 text-center hover:scale-[1.02] transition-transform duration-300 client-logo">
+                    <i class="fa fa-cloud text-3xl text-accent mb-3"></i>
+                    <div class="text-sm font-semibold">Cloud</div>
+                </div>
+                <div class="glass rounded-3xl p-5 text-center hover:scale-[1.02] transition-transform duration-300 client-logo">
+                    <i class="fa fa-rocket text-3xl text-emerald-400 mb-3"></i>
+                    <div class="text-sm font-semibold">Startups</div>
+                </div>
+                <div class="glass rounded-3xl p-5 text-center hover:scale-[1.02] transition-transform duration-300 client-logo">
+                    <i class="fa fa-shield text-3xl text-gold mb-3"></i>
+                    <div class="text-sm font-semibold">SaaS</div>
+                </div>
+                <div class="glass rounded-3xl p-5 text-center hover:scale-[1.02] transition-transform duration-300 client-logo">
+                    <i class="fa fa-bolt text-3xl text-secondary mb-3"></i>
+                    <div class="text-sm font-semibold">IA</div>
+                </div>
+                <div class="glass rounded-3xl p-5 text-center hover:scale-[1.02] transition-transform duration-300 client-logo">
+                    <i class="fa fa-lightbulb-o text-3xl text-accent mb-3"></i>
+                    <div class="text-sm font-semibold">Innovation</div>
                 </div>
             </div>
         </div>
@@ -1213,8 +1498,8 @@
                 <h2 class="font-display text-3xl md:text-4xl font-bold">La confiance de nos <span
                         class="gradient-text">partenaires</span></h2>
             </div>
-            <div class="grid md:grid-cols-3 gap-6">
-                <div class="glass rounded-2xl p-8 reveal">
+            <div class="grid md:grid-cols-3 gap-6" id="testimonialSlider">
+                <div class="glass rounded-2xl p-8 reveal testimonial-card active">
                     <div class="flex text-gold mb-4"><i class="fa fa-star"></i><i class="fa fa-star"></i><i
                             class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i></div>
                     <p class="text-muted text-sm leading-relaxed mb-6">"KTECH a livré notre site web institutionnel en
@@ -1230,7 +1515,7 @@
                         </div>
                     </div>
                 </div>
-                <div class="glass rounded-2xl p-8 reveal" style="transition-delay:.15s">
+                <div class="glass rounded-2xl p-8 reveal testimonial-card inactive" style="transition-delay:.15s">
                     <div class="flex text-gold mb-4"><i class="fa fa-star"></i><i class="fa fa-star"></i><i
                             class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i></div>
                     <p class="text-muted text-sm leading-relaxed mb-6">"Notre application web métier gère aujourd'hui
@@ -1246,7 +1531,7 @@
                         </div>
                     </div>
                 </div>
-                <div class="glass rounded-2xl p-8 reveal" style="transition-delay:.3s">
+                <div class="glass rounded-2xl p-8 reveal testimonial-card inactive" style="transition-delay:.3s">
                     <div class="flex text-gold mb-4"><i class="fa fa-star"></i><i class="fa fa-star"></i><i
                             class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i></div>
                     <p class="text-muted text-sm leading-relaxed mb-6">"L'agent IA de KTECH qualifie nos leads 24/7.
@@ -1505,14 +1790,13 @@
     </section>
 
     <!-- FOOTER -->
-    <footer class="py-16 bg-dark border-t border-white/5">
+    <footer class="py-16 bg-dark border-t border-white/5 footer-spark">
+    <a href="#contact" class="fixed bottom-6 right-6 z-40 hidden md:flex items-center gap-3 rounded-full px-5 py-3 btn-primary btn-glow cta-highlight shadow-2xl">Demander un devis <i class="fa fa-arrow-right"></i></a>
         <div class="container mx-auto px-6 lg:px-8">
             <div class="grid md:grid-cols-4 gap-12 mb-12">
                 <div class="md:col-span-2">
                     <div class="flex items-center gap-3 mb-4">
-                        <div
-                            class="w-9 h-9 rounded-lg bg-gradient-to-br from-secondary to-accent flex items-center justify-center font-display font-bold text-white text-sm">
-                            K</div><span class="font-display text-xl font-bold logo-mark">KTECH</span>
+                        <span class="font-display text-xl font-bold logo-mark">KTECH</span>
                     </div>
                     <p class="text-muted text-sm leading-relaxed max-w-sm">Sites web, applications web, SaaS et agents
                         IA. Votre partenaire technologique de confiance à Dakar.</p>
@@ -1544,3 +1828,125 @@
     </footer>
 
     <!-- PART5 -->
+    <script>
+        window.addEventListener('load', function () {
+            var preloader = document.getElementById('preloader');
+            if (preloader) {
+                preloader.classList.add('hidden');
+            }
+
+            document.getElementById('navbar')?.classList.add('active');
+
+            var revealObserver = new IntersectionObserver(function (entries) {
+                entries.forEach(function (entry) {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                        revealObserver.unobserve(entry.target);
+                    }
+                });
+            }, {
+                threshold: 0.18
+            });
+
+            document.querySelectorAll('.reveal').forEach(function (el) {
+                revealObserver.observe(el);
+            });
+
+            var heroText = document.getElementById('heroDynamicText');
+            var heroPhrases = ['digital full-stack', 'sites web sur mesure', 'applications SaaS performantes', 'agents IA réactifs'];
+            var heroPhraseIndex = 0;
+            if (heroText) {
+                function rotateHeroText() {
+                    heroText.textContent = heroPhrases[heroPhraseIndex];
+                    heroPhraseIndex = (heroPhraseIndex + 1) % heroPhrases.length;
+                    setTimeout(rotateHeroText, 3600);
+                }
+                rotateHeroText();
+            }
+
+            window.addEventListener('scroll', function () {
+                var progress = document.getElementById('scrollProgress');
+                var bodyHeight = document.body.scrollHeight - window.innerHeight;
+                var scrolled = bodyHeight > 0 ? (window.scrollY / bodyHeight) * 100 : 0;
+                if (progress) {
+                    progress.style.width = scrolled + '%';
+                }
+            }, { passive: true });
+
+            var testimonialCards = document.querySelectorAll('.testimonial-card');
+            var testimonialIndex = 0;
+            function advanceTestimonials() {
+                testimonialCards.forEach(function (card, idx) {
+                    card.classList.toggle('active', idx === testimonialIndex);
+                    card.classList.toggle('inactive', idx !== testimonialIndex);
+                });
+                testimonialIndex = (testimonialIndex + 1) % testimonialCards.length;
+            }
+            if (testimonialCards.length) {
+                advanceTestimonials();
+                setInterval(advanceTestimonials, 4200);
+            }
+
+            var aiTyping = document.getElementById('aiTyping');
+            if (aiTyping) {
+                var message = 'Bonjour, je peux vous aider à démarrer votre projet...';
+                var index = 0;
+                function type() {
+                    aiTyping.textContent = message.slice(0, index);
+                    if (index <= message.length) {
+                        index += 1;
+                        setTimeout(type, 60);
+                    }
+                }
+                type();
+            }
+
+            var counterElements = document.querySelectorAll('.stat-number');
+            var counterObserver = new IntersectionObserver(function (entries, observer) {
+                entries.forEach(function (entry) {
+                    if (entry.isIntersecting) {
+                        var el = entry.target;
+                        var target = parseFloat(el.dataset.target || '0');
+                        var prefix = el.dataset.prefix || '';
+                        var suffix = el.dataset.suffix || '';
+                        var duration = 1500;
+                        var stepTime = 30;
+                        var steps = Math.ceil(duration / stepTime);
+                        var increment = target / steps;
+                        var current = 0;
+                        var countUp = setInterval(function () {
+                            current += increment;
+                            if (current >= target) {
+                                clearInterval(countUp);
+                                el.textContent = prefix + target + suffix;
+                            } else {
+                                el.textContent = prefix + Math.floor(current) + suffix;
+                            }
+                        }, stepTime);
+                        observer.unobserve(el);
+                    }
+                });
+            }, { threshold: 0.4 });
+            counterElements.forEach(function (el) {
+                counterObserver.observe(el);
+            });
+
+            var cursorGlow = document.getElementById('cursorGlow');
+            if (cursorGlow) {
+                document.body.addEventListener('pointermove', function (event) {
+                    cursorGlow.style.left = event.clientX + 'px';
+                    cursorGlow.style.top = event.clientY + 'px';
+                    cursorGlow.classList.add('active');
+                });
+                document.body.addEventListener('pointerleave', function () {
+                    cursorGlow.classList.remove('active');
+                });
+            }
+        });
+
+        document.getElementById('menuBtn')?.addEventListener('click', function () {
+            document.getElementById('mobileMenu')?.classList.toggle('hidden');
+        });
+    </script>
+</body>
+</html>
